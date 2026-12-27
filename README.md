@@ -124,6 +124,7 @@ Run a command through whynot:
 If it passes, nothing changes. If it fails, the step fails with the same exit
 code, and the job's summary page shows the end of the output and a likely
 cause. With one failing run there is no proof, so it is labeled a clue.
+For example, if `timeout` or `nohup` cannot find a program, the clue names it.
 
 **The command runs once.** The action never uses `explain` or `cron`, so it is
 safe for a deploy.

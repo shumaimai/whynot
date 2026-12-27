@@ -474,6 +474,7 @@ var notFound = []*regexp.Regexp{
 	regexp.MustCompile(`command not found: ([\w.+-]+)`),
 	regexp.MustCompile(`([\w.+-]+): (?:command )?not found`),
 	regexp.MustCompile(`env: ['"‘]?([\w.+-]+)['"’]?: No such file`),
+	regexp.MustCompile(`\b(?:timeout|nohup): failed to run command ['"‘]([\w.+-]+)['"’]: No such file or directory`),
 	regexp.MustCompile(`No such file or directory: '([\w.+-]+)'`),
 	regexp.MustCompile(`exec: "([\w.+-]+)": executable file not found`),
 }

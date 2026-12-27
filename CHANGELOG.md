@@ -3,6 +3,12 @@
 This project follows [Semantic Versioning](https://semver.org). Before 1.0,
 a minor version may change how commands behave.
 
+## Unreleased
+
+### Fixed
+- `whynot` names the missing program when `timeout` or `nohup` reports that it
+  could not run the command.
+
 ## 0.6.0 - 2026-12-27
 
 ### Security

@@ -51,3 +51,17 @@ func TestNodeSpawnClue(t *testing.T) {
 		}
 	}
 }
+
+func TestFailedToRunCommandClue(t *testing.T) {
+	for _, output := range []string{
+		"timeout: failed to run command 'faketool': No such file or directory",
+		"nohup: failed to run command ‘faketool’: No such file or directory",
+	} {
+		if got := clue(output, failing{code: 127}); !strings.Contains(got, "`faketool`") {
+			t.Errorf("clue(%q) = %q, want it to contain `faketool`", output, got)
+		}
+	}
+	if got := clue("timeout: failed to run command 'faketool': Permission denied", failing{code: 127}); got != "" {
+		t.Errorf("clue = %q, want no clue", got)
+	}
+}
